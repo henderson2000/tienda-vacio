@@ -3,12 +3,18 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Plantilla de tienda online para carnicerías (demo + un proyecto por cliente)",
+  "description": "Plantilla de tienda online para carnicer\u00edas (demo + un proyecto por cliente)",
   "scripts": {
     "dev": "node armar.mjs && node dev-server.js"
   },
   "dependencies": {
     "@vercel/blob": "^2.9.0"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  },
+  "overrides": {
+    "zod": "^4.6.7",
+    "cross-spawn": "^7.0.7"
+  }
 }

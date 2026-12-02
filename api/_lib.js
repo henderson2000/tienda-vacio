@@ -106,8 +106,8 @@ export async function borrarPedido(id){
   return !!a;
 }
 // Límite simple de pedidos por minuto y por IP (frena a quien quiera llenar el historial de basura)
-export async function permitir(ip, max = 10){
-  const k = `${P}rl:${ip}:${Math.floor(Date.now()/60000)}`;
+export async function permitir(ip, max = 10, tipo = "p"){
+  const k = `${P}rl:${tipo}:${String(ip).slice(0, 64)}:${Math.floor(Date.now()/60000)}`;
   const [n] = await redis(["INCR", k], ["EXPIRE", k, "120"]);
   return n <= max;
 }
@@ -135,7 +135,7 @@ const sha = t => crypto.createHash("sha256").update(t).digest("hex");
 const CREDENCIAL = process.env.ADMIN_USUARIO && process.env.ADMIN_CLAVE
   ? sha(norm(process.env.ADMIN_USUARIO) + "|" + norm(process.env.ADMIN_CLAVE))
   : (process.env.VERCEL ? "" : sha("prueba|prueba"));
-const SECRETO = process.env.SESSION_SECRET || TOKEN_BLOB || "solo-para-pruebas-locales";
+const SECRETO = process.env.SESSION_SECRET || TOKEN_BLOB || (process.env.VERCEL ? crypto.randomBytes(32).toString("hex") : "solo-para-pruebas-locales");
 const DURACION = 12 * 60 * 60 * 1000; // 12 horas
 
 export function credencialesValidas(usuario, clave){

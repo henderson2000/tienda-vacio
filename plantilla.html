@@ -777,6 +777,7 @@
         </div>
         <label for="obs">Aclaraciones (opcional)</label>
         <textarea id="obs" rows="2" placeholder="Ej: milanesas bien finitas, bifes gruesos…"></textarea>
+        <input id="web" name="web" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <h4 style="margin-top:8px">¿Cómo pagás?</h4>
         <div class="pagos" id="pagos">
           <button class="pago" data-p="transferencia"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v8M19 10v8M9 10v8M15 10v8M3 20h18"/></svg></span><span><b>Transferencia</b><small>Alias o CBU. Te confirmamos el importe final por WhatsApp.</small></span></button>
@@ -1164,7 +1165,7 @@ let pedidoId = "", pedidoFirma = "";
 function nuevoId(){ try{ return crypto.randomUUID(); }catch(e){ return Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 12); } }
 function registrarPedido(){
   const cuerpo = {nombre:$("nombre").value.trim(), whatsapp:$("wa").value.trim(), dia:$("dia").value, hora:$("hora").value,
-    pago:pagoTexto(), obs:$("obs").value.trim(), entrega, direccion: entrega === "uber" ? $("dir").value.trim() : "", items:Object.values(carrito).map(it => ({id:it.id, g:it.g, prep:it.prep, nota:it.nota}))};
+    pago:pagoTexto(), obs:$("obs").value.trim(), web:$("web").value, entrega, direccion: entrega === "uber" ? $("dir").value.trim() : "", items:Object.values(carrito).map(it => ({id:it.id, g:it.g, prep:it.prep, nota:it.nota}))};
   const firma = JSON.stringify(cuerpo);
   if(firma !== pedidoFirma){ pedidoFirma = firma; pedidoId = nuevoId(); }
   try{ localStorage.setItem(MARCA.clave + "_cliente", JSON.stringify({nombre:cuerpo.nombre, wa:cuerpo.whatsapp, dir:$("dir").value.trim()})); }catch(e){}
